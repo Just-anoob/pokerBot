@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Poker Analyst</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="glass-panel">
+            <h1>♠ Pro Poker Analyst</h1>
+            <div class="header-controls">
+                <button id="btn-reset" class="btn-reset">Reset</button>
+                <div class="status-indicator">
+                    <span id="simulation-status">Ready</span>
+                    <div class="pulse"></div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="main-grid">
+                <!-- Left Col -->
+                <div class="left-col">
+                    <!-- Game Config Section -->
+                    <section class="glass-panel config-panel">
+                        <div class="config-row">
+                            <div class="input-group">
+                                <label>Total Players</label>
+                                <div class="counter-control">
+                                    <button id="btn-dec-total">−</button>
+                                    <span id="display-total">5</span>
+                                    <button id="btn-inc-total">+</button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Active Players</label>
+                                <div class="counter-control">
+                                    <button id="btn-dec-active">−</button>
+                                    <span id="display-active">5</span>
+                                    <button id="btn-inc-active">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Game Stage</label>
+                            <div class="stage-indicator" id="game-stage">Pre-Flop</div>
+                        </div>
+                    </section>
+
+                    <!-- Table Area -->
+                    <section class="poker-table">
+                        <!-- Community Cards -->
+                        <div class="community-area glass-panel-light">
+                            <h2>Community Cards</h2>
+                            <div class="card-slots" id="community-slots">
+                                <div class="card-slot" data-index="0"></div>
+                                <div class="card-slot" data-index="1"></div>
+                                <div class="card-slot" data-index="2"></div>
+                                <div class="card-slot" data-index="3"></div>
+                                <div class="card-slot" data-index="4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Hand -->
+                        <div class="hero-area glass-panel-accent">
+                            <h2>My Hand</h2>
+                            <div class="card-slots" id="hero-slots">
+                                <div class="card-slot" data-index="0"></div>
+                                <div class="card-slot" data-index="1"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Col: Stats -->
+                <div class="right-col">
+                    <!-- Statistics Dashboard -->
+                    <section class="stats-dashboard glass-panel">
+                        <div class="stat-box">
+                            <h3>Win %</h3>
+                            <div class="percentage-display" id="win-rate">--</div>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Tie %</h3>
+                            <div class="percentage-display" id="tie-rate">--</div>
+                        </div>
+                    </section>
+
+                    <!-- Hand Distribution -->
+                    <section class="glass-panel hand-dist-panel" id="hand-distribution">
+                        <div class="placeholder-text">Enter cards to see stats</div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Card Selector Modal -->
+        <div id="card-selector" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h3>Select Card</h3>
+                    <button id="close-modal">×</button>
+                </div>
+                <div class="card-grid">
+                    <!-- Ranks -->
+                    <div class="rank-rows">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="poker_engine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
